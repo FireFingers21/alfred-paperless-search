@@ -511,7 +511,8 @@
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>exit_code=()
+				<string>source "${alfred_preferences}/workflows/${alfred_workflow_uid}/scripts/token.sh"
+exit_code=()
 for file in "${@}"; do
 	curl -sf -w "%{http_code} " -H "Authorization: Token ${token}" -F document=@"${file}" -L "${baseUrl%%/}/api/documents/post_document/" &gt; /dev/null
 	exit_code+=($?)
@@ -611,7 +612,8 @@ fi</string>
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>if [[ "${viewInlinePDF}" ]]; then
+				<string>source "${alfred_preferences}/workflows/${alfred_workflow_uid}/scripts/token.sh"
+if [[ "${viewInlinePDF}" ]]; then
 	# Download file to cache and open in Alfred
 	mkdir -p "${alfred_workflow_cache}"
 	curl -sf --compressed -H "Authorization: Token ${token}" -L "${1}" -o "${alfred_workflow_cache}/file.pdf"
