@@ -1046,6 +1046,8 @@ fi</string>
 
 Set the Base URL and API Token of your [Paperless-ngx](https://docs.paperless-ngx.com/) installation in the [Workflow’s Configuration](https://www.alfredapp.com/help/workflows/user-configuration/). You can find the API Token from the "My Profile" link in the user dropdown found in the web UI.
 
+The token is moved to your login Keychain on first use and the Token field is set to `keychain`, so it is not stored in Alfred’s preferences. To change it, enter the new token in the field again. If the Keychain cannot be written, the token stays in the configuration.
+
 **Note**: This workflow requires [jq](https://jqlang.github.io/jq/) to function, which comes preinstalled on macOS 15 Sequoia and later.
 
 ## Usage
@@ -1553,7 +1555,7 @@ Use the [Universal Action](https://www.alfredapp.com/help/features/universal-act
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Used to authenticate against the Paperless-ngx API. You can find this on your Paperless-ngx profile page.</string>
+			<string>Used to authenticate against the Paperless-ngx API. You can find this on your Paperless-ngx profile page. It is moved to your Keychain on first use.</string>
 			<key>label</key>
 			<string>Token</string>
 			<key>type</key>
