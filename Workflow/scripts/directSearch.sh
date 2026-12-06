@@ -2,6 +2,7 @@
 
 readonly documents_file="${alfred_workflow_data}/documents.json"
 readonly thumbnail_folder="${alfred_workflow_data}/thumbnails"
+source "${alfred_preferences}/workflows/${alfred_workflow_uid}/scripts/token.sh"
 
 # Auto Update
 [[ -f "${documents_file}" ]] && [[ "$(date -r "${documents_file}" +%s)" -lt "$(date -v -"${autoUpdate}"H +%s)" && "${autoUpdate}" -ne 0 ]] && reload=$(./reload.sh)

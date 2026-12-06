@@ -8,6 +8,8 @@ Search & view Paperless-ngx documents in Alfred
 
 Set the Base URL and API Token of your [Paperless-ngx](https://docs.paperless-ngx.com/) installation in the [Workflow’s Configuration](https://www.alfredapp.com/help/workflows/user-configuration/). You can find the API Token from the "My Profile" link in the user dropdown found in the web UI.
 
+The token is moved to your login Keychain on first use and the Token field is set to `keychain`, so it is not stored in Alfred’s preferences. To change it, enter the new token in the field again. If the Keychain cannot be written, the token stays in the configuration.
+
 **Note**: This workflow requires [jq](https://jqlang.github.io/jq/) to function, which comes preinstalled on macOS 15 Sequoia and later.
 
 ## Usage

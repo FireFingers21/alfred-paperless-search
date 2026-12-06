@@ -4,6 +4,7 @@ readonly documents_file="${alfred_workflow_data}/documents.json"
 readonly thumbnail_folder="${alfred_workflow_data}/thumbnails"
 
 mkdir -p "${alfred_workflow_data}"
+source "${alfred_preferences}/workflows/${alfred_workflow_uid}/scripts/token.sh"
 readonly oldModified=$(jq -cs '.[].results[].modified' ${documents_file})
 typeset -aU http_code
 http_code=($(curl -sf --connect-timeout 5 --max-time 10 --compressed --parallel -w "%{http_code} " --output-dir "${alfred_workflow_data}" -H "Authorization: Token ${token}" -L "${baseUrl%%/}/api/documents/?page=1&page_size=100000&truncate_content=true" -o "documents.json" -L "${baseUrl%%/}/api/{correspondents,document_types,tags}/" -o "#1.json"))
