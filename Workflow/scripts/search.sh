@@ -33,6 +33,7 @@ jq -cs \
     "variables": {
         "keyword": $alfred_workflow_keyword,
     },
+    "iconresize": "fit",
     "items": (if (length != 0) and (.[0].results | length > 0) and (.[3].results | length > 0) then
         .[1].results as $correspondents |
         .[2].results as $document_types |

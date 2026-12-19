@@ -40,6 +40,7 @@ jq -cs \
     "variables": {
         "keyword": $alfred_workflow_keyword,
     },
+    "iconresize": "fit",
     "items": (if (length != 0) and ($response.results | length > 0) and ($tags[0].results | length > 0) then
         $response.results | map(
             ((.correspondent as $id | $correspondents[0].results[] | select(.id == $id) | .name) // null) as $correspondent |
