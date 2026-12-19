@@ -15,7 +15,7 @@ if [[ "${http_code}" -eq 200 ]]; then
     if [[ "${useThumbnails}" -eq 1 && ("${oldModified}" != "${newModified}" || -z ${thumbnail_folder}/*.webp(#qNY1)) ]]; then
         mkdir -p "${thumbnail_folder}"
         readonly idList=$(jq -csr '[.[].results[].id] | @csv' ${documents_file})
-    	curl -sf --compressed --parallel --output-dir "${thumbnail_folder}" -H "Authorization: Token ${token}" -L "${baseUrl%%/}/api/documents/{${idList}}/thumb/" -o "#1.webp"
+    	curl -sf --compressed --parallel --max-time 10 --output-dir "${thumbnail_folder}" -H "Authorization: Token ${token}" -L "${baseUrl%%/}/api/documents/{${idList}}/thumb/" -o "#1.webp"
     	find "${thumbnail_folder}" -type f -maxdepth 1 ! -newer "${documents_file}" -delete
     elif [[ "${useThumbnails}" -eq 0 && -d "${thumbnail_folder}" ]]; then
         rm -r "${thumbnail_folder}"

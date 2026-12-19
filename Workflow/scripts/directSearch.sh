@@ -4,10 +4,10 @@ readonly documents_file="${alfred_workflow_data}/documents.json"
 readonly thumbnail_folder="${alfred_workflow_data}/thumbnails"
 
 # Auto Update
-[[ -f "${documents_file}" ]] && [[ "$(date -r "${documents_file}" +%s)" -lt "$(date -v -"${autoUpdate}"H +%s)" && "${autoUpdate}" -ne 0 ]] && reload=$(./reload.sh)
+[[ -f "${documents_file}" ]] && [[ "$(date -r "${documents_file}" +%s)" -lt "$(date -v -"${autoUpdate}"H +%s)" && "${autoUpdate}" -ne 0 ]] && reload=$(./scripts/reload.sh)
 
 # Favicon Check
-[[ "${useThumbnails}" -eq 1 ]] && [[ -f "${documents_file}" && ! -d "${thumbnail_folder}" ]] && reload=$(./reload.sh)
+[[ "${useThumbnails}" -eq 1 ]] && [[ -f "${documents_file}" && ! -d "${thumbnail_folder}" ]] && reload=$(./scripts/reload.sh)
 
 # Prompt if cache files don't exist
 files=(${alfred_workflow_data}/{correspondents,document_types,tags}.json(N))

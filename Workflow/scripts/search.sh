@@ -7,16 +7,16 @@ readonly document_types_file="${alfred_workflow_data}/document_types.json"
 readonly tags_file="${alfred_workflow_data}/tags.json"
 
 # Default to Grid View
-[[ "${defaultToGrid}" -eq 1 && "${gridView}" -ne 1 && "${listView}" -ne 1 && $(jq -cs '(length != 0) and (.[0].results | length > 0) and (.[3].results | length > 0)' "${documents_file}" "${correspondents_file}" "${document_types_file}" "${tags_file}") == "true" ]] && ./grid.js && exit
+[[ "${defaultToGrid}" -eq 1 && "${gridView}" -ne 1 && "${listView}" -ne 1 && $(jq -cs '(length != 0) and (.[0].results | length > 0) and (.[3].results | length > 0)' "${documents_file}" "${correspondents_file}" "${document_types_file}" "${tags_file}") == "true" ]] && ./scripts/grid.js && exit
 
 # Auto Update
-[[ -f "${documents_file}" ]] && [[ "$(date -r "${documents_file}" +%s)" -lt "$(date -v -"${autoUpdate}"H +%s)" && "${autoUpdate}" -ne 0 ]] && reload=$(./reload.sh)
+[[ -f "${documents_file}" ]] && [[ "$(date -r "${documents_file}" +%s)" -lt "$(date -v -"${autoUpdate}"H +%s)" && "${autoUpdate}" -ne 0 ]] && reload=$(./scripts/reload.sh)
 
 # Force Thumbnails in Grid View
 [[ "${gridView}" -eq 1 && "${useThumbnails}" -eq 0 ]] && useThumbnails=1
 
 # Favicon Check
-[[ "${useThumbnails}" -eq 1 ]] && [[ -f "${documents_file}" && ! -d "${thumbnail_folder}" ]] && reload=$(./reload.sh)
+[[ "${useThumbnails}" -eq 1 ]] && [[ -f "${documents_file}" && ! -d "${thumbnail_folder}" ]] && reload=$(./scripts/reload.sh)
 
 # Load Documents
 jq -cs \
